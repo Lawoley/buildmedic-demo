@@ -1,3 +1,5 @@
+import pytest
+
 from calculator import add, divide, multiply, subtract
 
 
@@ -14,5 +16,6 @@ def test_multiply():
 
 
 def test_divide_by_zero():
-    # Deliberately failing: dividing by zero raises, it does not return 0.
-    assert divide(10, 0) == 0
+    # Dividing by zero raises; it does not return 0.
+    with pytest.raises(ZeroDivisionError):
+        divide(10, 0)
